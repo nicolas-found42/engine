@@ -13,7 +13,9 @@
     "qa:mechanism": "node qa/mechanism.mjs",
     "qa:perf": "node qa/perf.mjs",
     "qa:dogfood": "node qa/dogfood.mjs",
-    "qa": "npm run qa:mechanism && npm run qa:perf && npm run qa:visual && npm run qa:dogfood"
+    "qa": "npm run qa:mechanism && npm run qa:perf && npm run qa:visual && npm run qa:dogfood",
+    "docs:build": "node scripts/build-docs.mjs",
+    "docs:check": "node scripts/check-docs.mjs"
   },
   "dependencies": {
     "three": "^0.180.0"

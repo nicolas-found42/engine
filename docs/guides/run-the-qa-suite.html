@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run the QA suite · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="../assets/docs.css">
+<script type="module" src="../assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="../index.html">DOCS</a>
+<a class="nav-item" href="../quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="../quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="../learn.html">LEARN</a>
+<a class="nav-item" href="./add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item active" href="./run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="./verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="./deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="../reference/index.html">REFERENCE</a>
+<a class="nav-item" href="../../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>GUIDES</span><span>Run the QA suite</span></div>
+  <article class="doc-panel"><h1 id="run-the-qa-suite">Run the QA suite</h1>
+<p>End result: a green run of all four checks, with no console errors.</p>
+<h2 id="what-it-assumes">What it assumes</h2>
+<ul><li><a href="../learn.html#verification">verification</a> and <a href="../learn.html#simulation-clock">simulation clock</a>.</li></ul>
+<h2 id="steps">Steps</h2>
+<ol><li>Run everything:</li></ol>
+<pre><code class="language-sh">npm run qa</code></pre>
+<ol><li>Run one suite when you need detail:</li></ol>
+<pre><code class="language-sh">npm run qa:mechanism
+npm run qa:perf
+npm run qa:visual
+npm run qa:dogfood</code></pre>
+<ol><li>Read the report files in <code>qa/out/</code>. <code>dogfood/report.md</code> lists every user-level check; <code>visual/results.json</code> records pixel differences.</li></ol>
+<h2 id="complete-result">Complete result</h2>
+<pre><code class="language-js">import { launch, report } from &#39;./qa/lib.mjs&#39;;
+const { open, close, page, issues } = await launch();
+await open(&#39;v10&#39;);
+const ids = await page.evaluate(() =&gt; window.__QA.engines);
+report(&#39;Registered engines&#39;, ids.map((id) =&gt; [id, &#39;loaded&#39;, true]));
+if (issues.pageerrors.length) throw new Error(issues.pageerrors[0]);
+await close();</code></pre>
+<p><a href="../reference/qa-lib.html#launch"><code>launch()</code></a> uses a random Vite port and headless Chrome. <a href="../reference/qa-lib.html#report"><code>report()</code></a> prints a table. Treat any <code>console.error</code> in <code>issues</code> as a failure even when the check count is green.</p></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="../GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

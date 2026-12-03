@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engine module · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="../assets/docs.css">
+<script type="module" src="../assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="../index.html">DOCS</a>
+<a class="nav-item" href="../quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="../quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="../learn.html">LEARN</a>
+<a class="nav-item" href="../guides/add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="../guides/run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="../guides/verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="../guides/deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="./index.html">REFERENCE</a>
+<a class="nav-item" href="../../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>REFERENCE</span><span>Engine module</span></div>
+  <article class="doc-panel"><h1 id="engine-module">Engine module</h1>
+<p>The contract every <code>src/engines/&lt;id&gt;/index.js</code> implements. Learn: <a href="../learn.html#engine-module">engine module</a>.</p>
+<h2 id="meta">meta</h2>
+<pre><code class="language-js">export const meta = { id, name, brand, redline, firing: { chips, intervals } };</code></pre>
+<p>Describes the menu card, HUD, redline, torque curve and firing chips. <code>firing.intervals</code> is required only for uneven-firing engines. Learn: <a href="../learn.html#firing-order">firing order</a>.</p>
+<h2 id="create">create()</h2>
+<pre><code class="language-js">create({ scene, materials, registry });</code></pre>
+<p>Builds the engine into the scene and returns the live object below. Learn: <a href="../learn.html#engine-module">engine module</a>.</p>
+<h2 id="update">update()</h2>
+<pre><code class="language-js">engine.update(dt, rpm);</code></pre>
+<p>Advances the crank by RPM and poses every moving part. Learn: <a href="../learn.html#simulation-clock">simulation clock</a>.</p>
+<h2 id="mechanismcheck">mechanismCheck()</h2>
+<pre><code class="language-js">engine.mechanismCheck(angleDeg);</code></pre>
+<p>Returns <code>{ name, value, limit }[]</code> measured from live mesh world matrices at the given angle. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="measurefiringorder">measureFiringOrder()</h2>
+<pre><code class="language-js">engine.measureFiringOrder();</code></pre>
+<p>Returns <code>{ order, angles, intervals }</code> derived from piston and valve state over 720 degrees. Learn: <a href="../learn.html#firing-order">firing order</a>.</p>
+<h2 id="eventindex">eventIndex()</h2>
+<pre><code class="language-js">engine.eventIndex(deg);</code></pre>
+<p>Returns the active firing-chip index at the given crank angle. Learn: <a href="../learn.html#firing-order">firing order</a>.</p>
+<h2 id="exhaustoutlets">exhaustOutlets</h2>
+<pre><code class="language-js">engine.exhaustOutlets;</code></pre>
+<p>World-space hose endpoints that connect the engine to the dyno collection plenum. Learn: <a href="../learn.html#the-test-cell-and-the-problem">test cell</a>.</p>
+<h2 id="dispose">dispose()</h2>
+<pre><code class="language-js">engine.dispose();</code></pre>
+<p>Frees per-engine geometries and materials. Learn: <a href="../learn.html#kit">kit</a>.</p></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="../GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

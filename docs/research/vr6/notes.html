@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual identification / modelling notes — VW 2.8 L 12V VR6 (AAA) · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="../../index.html">DOCS</a>
+<a class="nav-item" href="../../quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="../../quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="../../learn.html">LEARN</a>
+<a class="nav-item" href="../../guides/add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="../../guides/run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="../../guides/verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="../../guides/deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="../../reference/index.html">REFERENCE</a>
+<a class="nav-item" href="../../../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>RESEARCH</span><span>Visual identification / modelling notes — VW 2.8 L 12V VR6 (AAA)</span></div>
+  <article class="doc-panel"><h1 id="visual-identification-modelling-notes-vw-2-8-l-12v-vr6-aaa">Visual identification / modelling notes — VW 2.8 L 12V VR6 (AAA)</h1>
+<p>Derived from the 15 inspected images in <code>screenshots.md</code> plus the specs in <code>refs.md</code>. Items marked UNVERIFIED are visual inference or single-source, not first-party fact.</p>
+<h2 id="1-the-silhouette-one-narrow-head-and-one-narrow-cover">1. The silhouette: one narrow head and one narrow cover</h2>
+<p>separate V6 covers and not the wide flat cover of an inline-6. In plan view the engine reads as one row of six, but the bores alternate side to side (shots 3-7).</p>
+<p>bank, not one cam in total and not four. A secondary source calling it a single cam is contradicted by Wikipedia, AutoZine and the 12V valve schematic (shot-03); the &quot;VR6-DOHC&quot; lettering on the period cover (shot-02, shot-11) is trim naming, not a four-cam head.</p>
+<p>central spine or stepped lip, perimeter bolts, VW roundel, &quot;VR6&quot; / &quot;VR6-DOHC&quot; script, and a round oil-filler cap at one end (shots 1, 2, 11). Some later cars use black plastic covers (shot-13). The R32/24V and 3.6 FSI covers are black plastic with silver ribs and badges (shots 9, 10, 12, 14-16) — family resemblance but wrong variant for the target.</p>
+<ul><li>The defining VR6 cue is a <strong>single long, narrow cam/valve cover</strong> spanning both close banks, not two</li><li>Inside that one head there are <strong>two camshafts on the 12V</strong>, one per three-cylinder bank — SOHC per</li><li>Cover finish on the 2.8/2.9-era 12V cars: <strong>satin silver / light-grey cast alloy</strong> with a raised</li></ul>
+<h2 id="2-the-distinctive-staggered-six-geometry-to-model">2. The distinctive staggered six (geometry to model)</h2>
+<p>half a bore pitch apart axially (schematic shots 5-7). Exact axial stagger in mm is UNVERIFIED.</p>
+<p>and rear banks in opposite directions (Wikipedia Desaxe; direction wording is not from a VW sheet).</p>
+<p>(1/6, 2/5, 3/4) are split by <strong>22°</strong> to keep 120° firing. Numerical check from the verified 15°, 81×90.3 mm, 164 mm rod and 12.5 mm offset: 15° + 2 × 3.426° = <strong>21.85° ≈ 22°</strong> — this is a derived explanation, not a published formula. See <code>refs.md</code> for the implementation recipe.</p>
+<ul><li>Six bores in <strong>two banks of three</strong>, included angle <strong>15°</strong>; banks share a single deck plane and head.</li><li>The two rows are <strong>staggered along the crankshaft</strong>: plan-view bores alternate left-right, roughly</li><li>Separately, each bank&#39;s bore axis is <strong>desaxe-offset 12.5 mm</strong> laterally from the crank axis, front</li><li>Crank has <strong>six separate rods/journals</strong>, not the V6&#39;s three shared pins; the paired journals</li><li>Firing order <strong>1-5-3-6-2-4</strong>, which alternates banks evenly.</li></ul>
+<h2 id="3-intake-and-exhaust-side">3. Intake and exhaust side</h2>
+<p>unequal port lengths compensating via runner length / cam profile (shot-04 shows blue intake arrows one side, red exhaust the other).</p>
+<p>bosses and a round throttle/idle housing at one end (shot-02). The 2.8 L OBD1 upper manifold is also commonly gloss-black powder-coated — variant/age dependent (single-source observation).</p>
+<p>hose** with metal clamps (shots 9, 10, 13, 15). On 12V cars with a distributor, red plug leads run over/around the cover (shots 11, 13); later 24V has red coil tops (shots 9, 15).</p>
+<ul><li>Cross-flow single head: <strong>intake on one side, exhaust on the other</strong> of the one narrow head, with</li><li>12V 2.9 ABV (Corrado): <strong>raw cast-aluminium six-runner upper intake</strong>, broad ribbed runners, bolt</li><li>Stock transverse installations feed it through a **black ribbed airbox + large corrugated rubber</li><li>Avoid modelling a large central V-valley plenum — that is a conventional V6 cue the VR6 does not have.</li></ul>
+<h2 id="4-belt-chain-side-and-accessories">4. Belt / chain side and accessories</h2>
+<p>crank→intermediate, upper intermediate→both cam sprockets). This is the *hidden* end of a transverse installation; do not put a timing belt on the exposed pulley end.</p>
+<p>alternator/A-C/PS pumps**; best reference is the display 3.6 FSI engine (shot-12): glossy black damper, black multi-rib belt crossing diagonally, several small black idlers, silver finned accessory housing, and a finned aluminium sump below. Variant differs, layout cue is valid.</p>
+<p>silver/grey castings, glossy black pulleys, matte black belt/hoses/plastic, bright steel fasteners, occasional red leads and yellow dipstick loop.</p>
+<ul><li><strong>Cam drive is a chain on the transmission side</strong>, two-stage via an intermediate shaft (lower</li><li>The exposed accessory end carries the **crank damper/pulley, multi-rib serpentine belt, idlers and</li><li>Cast-iron block + aluminium head; early covers satin silver alloy, later black plastic. Palette:</li></ul>
+<h2 id="5-decision">5. Decision</h2>
+<p>Build a <strong>realistic procedural narrow-angle VR6</strong> at the same fidelity as the existing V8/inline-4: single narrow head and one long cover, two close banks at 15°, six staggered bores/rods/pins, 12V SOHC-per-bank internals with chain drive on the transmission end, cast-iron block with aluminium head, correct intake cross-flow and accessory belt end. Use the repo&#39;s <code>kit/geometry.js</code> / <code>kit/materials.js</code> style and the existing <code>pistonKinematics()</code> pattern, but with the VR6-specific pin split, bank tilt and desaxe offset flagged in <code>refs.md</code>. Do <strong>not</strong> use the 24 V / 3.6 / R32 imagery as the visual target beyond family-level cues.</p>
+<h2 id="6-gaps-cautions">6. Gaps / cautions</h2>
+<p>first-party VW drawing was retrieved. Mark derived/model-only dimensions clearly.</p>
+<p>filename overstates what the image shows.</p>
+<p>the firing-order check in code before treating it as exact.</p>
+<p>(use two); ignition distributor vs coil pack (variant-dependent). Recorded in <code>refs.md</code>.</p>
+<ul><li>No authoritative engine envelope (L×W×H), bore pitch, axial stagger, mount locations, sump depth or</li><li>No bare 2.8 12V cutaway, crank/piston close-up, or chain-side photo in the Commons set; shot-01&#39;s</li><li>The 22° explanation is a derivation from sourced numbers, not a quoted source; validate it against</li><li>Conflicting sources: stroke 90.0 vs 90.3 mm (use 90.3); cam count &quot;single&quot; vs two per-bank cams</li></ul></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="../../GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

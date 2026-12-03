@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engine registry · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="../assets/docs.css">
+<script type="module" src="../assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="../index.html">DOCS</a>
+<a class="nav-item" href="../quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="../quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="../learn.html">LEARN</a>
+<a class="nav-item" href="../guides/add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="../guides/run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="../guides/verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="../guides/deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="./index.html">REFERENCE</a>
+<a class="nav-item" href="../../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>REFERENCE</span><span>Engine registry</span></div>
+  <article class="doc-panel"><h1 id="engine-registry">Engine registry</h1>
+<p>Lookup for the thirteen engine modules. Learn: <a href="../learn.html#engine-module">engine module</a>.</p>
+<h2 id="engines">ENGINES</h2>
+<pre><code class="language-js">export const ENGINES = [v8, inline4, rotary, /* ... */];</code></pre>
+<p>The modules in main-menu order. The index in this array is the keyboard shortcut index. Learn: <a href="../learn.html#engine-module">engine module</a>.</p>
+<h2 id="getenginemodule">getEngineModule()</h2>
+<pre><code class="language-js">getEngineModule(id);</code></pre>
+<p>Returns the module whose <code>meta.id</code> matches <code>id</code>, or <code>null</code>. Learn: <a href="../learn.html#engine-module">engine module</a>.</p>
+<h2 id="default-engine-id">DEFAULT_ENGINE_ID</h2>
+<pre><code class="language-js">export const DEFAULT_ENGINE_ID = &#39;v8&#39;;</code></pre>
+<p>The id used when no engine is requested. Learn: <a href="../learn.html#the-test-cell-and-the-problem">test cell</a>.</p></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="../GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

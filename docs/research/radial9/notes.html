@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual ID notes — Wright R-1820 procedural model · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="../../index.html">DOCS</a>
+<a class="nav-item" href="../../quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="../../quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="../../learn.html">LEARN</a>
+<a class="nav-item" href="../../guides/add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="../../guides/run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="../../guides/verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="../../guides/deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="../../reference/index.html">REFERENCE</a>
+<a class="nav-item" href="../../../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>RESEARCH</span><span>Visual ID notes — Wright R-1820 procedural model</span></div>
+  <article class="doc-panel"><h1 id="visual-id-notes-wright-r-1820-procedural-model">Visual ID notes — Wright R-1820 procedural model</h1>
+<p>Based on the 14 inspected shots in <code>screenshots.md</code> plus primary text in <code>refs.md</code>. All observations below are visual; scale numbers come from specs, not from pixel measurement.</p>
+<h2 id="silhouette-identity">Silhouette / identity</h2>
+<ul><li><strong>Nine finned cylinders, one row, 40° apart.</strong> Cylinder 1 at 12 o&#39;clock; one at 6 o&#39;clock. Fins are dense, thin annular ribs perpendicular to each cylinder axis; heads are bulkier with coarser/deeper fins near the combustion chamber. Overall diameter 1,378 mm (shot 06/13/14 give the cleanest circle; shot 09 is occluded and ambiguous).</li><li><strong>Open air gaps</strong> between adjacent cylinders are a defining feature — the background is visible through them. Also gaps between pushrod tubes and barrel fins; these must not be filled with a solid disc. G-series literature cites ~2,800 in² of fin area per engine.</li><li><strong>Rocker covers</strong> at every cylinder tip: chunky rounded/rectangular castings with raised rim and perimeter bolts. Colour varies by exhibit: brilliant red (shot 01), glossy black (02/03/05/08), light silver-grey (04/14), dark with brass tags (08). Treat colour as a per-variant material, not fixed.</li><li><strong>Pushrod tubes:</strong> paired slender tubes per cylinder (intake/exhaust), running from the front cam-ring/tappet area out to the rocker boxes. Finish ranges mirror-chrome (01), silver (02/03/04), brass/gold (05/06/13) and tan/braided leads mixed in (07/08/14). Small collars/clamps at both ends; gentle S-curves near the crankcase.</li><li><strong>Ignition leads:</strong> braided silver or brass/gold loops from rear magnetos to two plugs per cylinder head (clearest in 03 and 14). Thin relative to pushrods.</li><li><strong>Exhaust collector:</strong> thick radial manifold encircling the case just inside/below the cylinder heads, with one branch per cylinder; often blackened/sooty (03/04/08/10) but pale silver on some museum engines (02). Some preserved examples have only stubs / open ports, no complete ring (05/06) — model the full collector as the &quot;operational&quot; variant.</li><li><strong>Reduction gear / prop shaft:</strong> smooth domed or conical nose case, bolt circle around its flange, small data plates and inspection covers. Centred splined steel prop shaft with brass/bronze retaining nut and hollow bore (01/13/14), sometimes capped by a plate (11/12) or a wooden/tan display hub (02/03). Shot 12&#39;s plaque confirms the prop-mount end. Geared GR variants reduce prop speed to 0.5625 × crank (1.778:1); direct-drive variants exist.</li><li><strong>Rear accessory section:</strong> irregular cluster of black housings, carburettor, magnetos, pumps, round bolted covers and curved tubes (best in 08/10). Not visible head-on. Include a simplified rear bulge so side views read correctly.</li><li><strong>Crankcase:</strong> central round forged case with a cylinder pad per station; narrow gaps where barrels bolt on.</li></ul>
+<h2 id="colours-materials-palette-observed">Colours / materials palette observed</h2>
+<ul><li>Cylinders/heads: blackened or dark graphite metal, worn silver fin edges (all shots).</li><li>Rocker covers: variant-dependent red / glossy black / natural silver aluminium.</li><li>Pushrod tubes: polished chrome, silver steel, or brass/gold; clamps darker.</li><li>Gear nose case: blue-grey, slate-green, or natural silver-grey cast alloy (variant/restoration dependent).</li><li>Exhaust: sooty black-brown steel, or pale silver when new/replaced.</li><li>Fasteners/plates: bright steel bolts, brass plaques, black plates with white stencils.</li><li>Brass pitch-change oil tubing looped over the gear-case cover (11/12).</li><li>Museum context (stands, pallets, placards) is <strong>not</strong> part of the engine — exclude from the model.</li></ul>
+<h2 id="gaps-and-occlusions-to-preserve">Gaps and occlusions to preserve</h2>
+<ul><li>Inter-cylinder airflow slots; fin-to-fin dark valleys.</li><li>Space between pushrod tubes and barrel fins; between collector branches.</li><li>Annular gap around the nose-case flange and around the prop-shaft collar.</li><li>Open rear accessory cavities rather than a sealed blob.</li><li>Do not add a cowling, spinner (unless modelling shot 04&#39;s installed-prop variant), or solid disc behind the cylinders.</li></ul>
+<h2 id="modelling-decision-matches-existing-engine-fidelity">Modelling decision (matches existing engine fidelity)</h2>
+<ul><li>SI units/metres; pure kinematic module like <code>src/engines/rotary/kin.js</code>; config constants like <code>src/engines/v8/config.js</code>; Three.js assembly like the other engines. No repo edits were made in this research pass.</li><li>Cylinder mesh: tapered barrel with ~24–40 thin fin rings (fin count is a visual choice, unverified), larger finned head casting, separate rocker-cover mesh, two pushrod tubes as thin cylinders/curves, plug bosses and leads.</li><li>Mechanism: single crank throw, one master rod + eight articulated rods. Use <code>refs.md</code> §&quot;Articulated-rod kinematics&quot; — knuckle pins ride the swinging master-rod flange (<code>Ki = C + rk_i(e cos δ_i + t sin δ_i)</code>), and each piston is the outward line–circle intersection (<code>s_i = K_i·u_i + √(ℓ_i² − |K_i|² + (K_i·u_i)²)</code>). Calibrate each link rod to the master TDC height. Never drive all nine pistons with one slider-crank formula.</li><li>Firing helper: FIRE = {1:0, 3:80, 5:160, 7:240, 9:320, 2:400, 4:480, 6:560, 8:640} degrees of crank (mod 720); complementary TDC +360° is gas exchange. Cam ring at −φ/8 for the 4-lobe nine-cylinder case.</li><li>Gear toggle: <code>propAngle = φ * 0.5625</code> (GR/-82) or <code>propAngle = φ</code> (direct drive). rpm display cap 2,800 (published takeoff rating of late variants, not an explicitly published redline).</li></ul>
+<h2 id="open-questions-for-the-parent">Open questions for the parent</h2>
+<ol><li>Choose a target variant (G2 1,000 hp/2,200 rpm/537 kg vs -82 1,525 hp/2,800 rpm/666 kg) before fixing mass/dimensions label text.</li><li>No published rod c-c or knuckle geometry was found; either accept the labelled estimate in <code>refs.md</code> or locate an overhaul manual drawing (AirCorps Library / FAA TCDS) under a different route.</li><li>Decide whether the hero view includes a propeller (shot 04) or is bare (most NASM shots).</li><li>If more Commons angles are wanted, retry after the CDN&#39;s <code>Retry-After: 600</code> window; the Smithsonian IDs images already cover most views.</li></ol></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="../../GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

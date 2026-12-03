@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick start · app · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="./assets/docs.css">
+<script type="module" src="./assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="./index.html">DOCS</a>
+<a class="nav-item active" href="./quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="./quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="./learn.html">LEARN</a>
+<a class="nav-item" href="./guides/add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="./guides/run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="./guides/verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="./guides/deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="./reference/index.html">REFERENCE</a>
+<a class="nav-item" href="../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>QUICK-START-APP.HTML</span><span>Quick start · app</span></div>
+  <article class="doc-panel"><h1 id="quick-start-app">Quick start · app</h1>
+<p>End result: a running engine in the Test Cell 07 browser app.</p>
+<h2 id="install-and-run">Install and run</h2>
+<pre><code class="language-sh">npm install
+npm run dev</code></pre>
+<p>Open the URL Vite prints, usually <code>http://localhost:5173</code>.</p>
+<p><a href="./reference/package-scripts.html#npm-run-dev"><code>npm run dev</code></a> starts the app. No engine is mounted on first visit; the engine menu is open.</p>
+<h2 id="mount-an-engine">Mount an engine</h2>
+<p>Press <code>1</code>, or use the <strong>ENGINES</strong> menu and select the V8 card. The app builds the engine synchronously, then closes the menu.</p>
+<p>The menu order comes from <a href="./reference/engine-registry.html#engines"><code>ENGINES</code></a>. Each card is described by an engine module&#39;s <a href="./reference/engine-module.html#meta"><code>meta</code></a>. Keyboard shortcuts cover all 13 cards: <code>1</code>–<code>9</code>, <code>0</code>, and <code>Shift+1</code>–<code>Shift+3</code>.</p>
+<h2 id="drive-it">Drive it</h2>
+<pre><code class="language-sh"># In the running app
+Space      # start or stop
+C          # cutaway
+E          # exploded view
+A          # assemble
+V          # walk mode</code></pre>
+<p>The RPM slider follows the engine&#39;s own limit. Each engine&#39;s redline lives in its <a href="./reference/engine-module.html#meta"><code>meta</code></a>; see <a href="./reference/engine-module.html#meta">engine module</a>.</p>
+<h2 id="check-your-install">Check your install</h2>
+<pre><code class="language-sh">npm run build
+npm run qa</code></pre>
+<p><a href="./reference/package-scripts.html#npm-run-build"><code>npm run build</code></a> writes the production bundle. <a href="./reference/package-scripts.html#npm-run-qa"><code>npm run qa</code></a> runs mechanism, performance, visual and user-level checks. A green run means the source and the recorded baselines agree.</p>
+<h2 id="next">Next</h2>
+<ul><li><a href="./learn.html">Learn</a> explains what a <a href="./learn.html#crank-train">crank train</a> is and why <a href="./learn.html#firing-order">firing order</a> matters.</li><li><a href="./reference/index.html">Reference</a> lists every export.</li></ul></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="./GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

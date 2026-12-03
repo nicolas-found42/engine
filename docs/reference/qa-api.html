@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA automation API · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="../assets/docs.css">
+<script type="module" src="../assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="../index.html">DOCS</a>
+<a class="nav-item" href="../quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="../quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="../learn.html">LEARN</a>
+<a class="nav-item" href="../guides/add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="../guides/run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="../guides/verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="../guides/deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="./index.html">REFERENCE</a>
+<a class="nav-item" href="../../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>REFERENCE</span><span>QA automation API</span></div>
+  <article class="doc-panel"><h1 id="qa-automation-api">QA automation API</h1>
+<p><code>window.__QA</code> is the frozen-time browser surface used by the QA suites. It drives the same code paths as the UI. Learn: <a href="../learn.html#simulation-clock">simulation clock</a>.</p>
+<h2 id="window-qa">window.__QA</h2>
+<pre><code class="language-js">window.__QA;</code></pre>
+<p>The automation object. It exists only in the browser, after <code>window.__QA.ready</code> is true. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="engines">engines</h2>
+<pre><code class="language-js">window.__QA.engines;</code></pre>
+<p>Ids in menu order. Learn: <a href="../learn.html#engine-module">engine module</a>.</p>
+<h2 id="engine">engine</h2>
+<pre><code class="language-js">window.__QA.engine;</code></pre>
+<p>The mounted engine object returned by <a href="./engine-module.html#create"><code>create()</code></a>. Learn: <a href="../learn.html#engine-module">engine module</a>.</p>
+<h2 id="state">state</h2>
+<pre><code class="language-js">window.__QA.state;</code></pre>
+<p>Live app state: engine id, running flag, RPM, setpoint and view flags. Learn: <a href="../learn.html#simulation-clock">simulation clock</a>.</p>
+<h2 id="scene">scene</h2>
+<pre><code class="language-js">window.__QA.scene;</code></pre>
+<p>The Three.js scene. Learn: <a href="../learn.html#scene-graph">scene graph</a>.</p>
+<h2 id="camera">camera</h2>
+<pre><code class="language-js">window.__QA.camera;</code></pre>
+<p>The active camera. Learn: <a href="../learn.html#scene-graph">scene graph</a>.</p>
+<h2 id="renderer">renderer</h2>
+<pre><code class="language-js">window.__QA.renderer;</code></pre>
+<p>The WebGL renderer. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="registry">registry()</h2>
+<pre><code class="language-js">window.__QA.registry();</code></pre>
+<p>Returns the current <a href="./kit-parts.html#partregistry"><code>PartRegistry</code></a>. Learn: <a href="../learn.html#part-registry-and-interaction">part registry</a>.</p>
+<h2 id="camerarig">cameraRig</h2>
+<pre><code class="language-js">window.__QA.cameraRig;</code></pre>
+<p>The orbit and first-person camera controller. Learn: <a href="../learn.html#scene-graph">scene graph</a>.</p>
+<h2 id="ui">ui</h2>
+<pre><code class="language-js">window.__QA.ui;</code></pre>
+<p>The UI controller and its current <code>meta</code>. Learn: <a href="../learn.html#the-test-cell-and-the-problem">test cell</a>.</p>
+<h2 id="loadengine">loadEngine()</h2>
+<pre><code class="language-js">window.__QA.loadEngine(id);</code></pre>
+<p>Mounts an engine without the menu animation and returns its id. Learn: <a href="../learn.html#engine-module">engine module</a>.</p>
+<h2 id="freeze">freeze()</h2>
+<pre><code class="language-js">window.__QA.freeze(flag = true);</code></pre>
+<p>Freezes or releases simulation time. Learn: <a href="../learn.html#simulation-clock">simulation clock</a>.</p>
+<h2 id="step">step()</h2>
+<pre><code class="language-js">window.__QA.step(seconds = 0, hz = 60);</code></pre>
+<p>Advances the simulation in fixed steps and renders. Learn: <a href="../learn.html#simulation-clock">simulation clock</a>.</p>
+<h2 id="setcrank">setCrank()</h2>
+<pre><code class="language-js">window.__QA.setCrank(deg);</code></pre>
+<p>Sets the crank angle and poses the engine at zero RPM. Learn: <a href="../learn.html#crank-train">crank train</a>.</p>
+<h2 id="setrpm">setRpm()</h2>
+<pre><code class="language-js">window.__QA.setRpm(rpm, running = true);</code></pre>
+<p>Sets the setpoint and running flag. Learn: <a href="../learn.html#simulation-clock">simulation clock</a>.</p>
+<h2 id="setview">setView()</h2>
+<pre><code class="language-js">window.__QA.setView({ cutaway, exploded, slowmo, hideUI } = {});</code></pre>
+<p>Sets cutaway, exploded, slow-motion and UI visibility. Learn: <a href="../learn.html#part-registry-and-interaction">part registry</a>.</p>
+<h2 id="setcamera">setCamera()</h2>
+<pre><code class="language-js">window.__QA.setCamera(position, target);</code></pre>
+<p>Places the orbit camera in world-space metres. Learn: <a href="../learn.html#scene-graph">scene graph</a>.</p>
+<h2 id="info">info()</h2>
+<pre><code class="language-js">window.__QA.info();</code></pre>
+<p>Returns renderer counters for draw calls, triangles, geometries, textures and programs. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="render">render()</h2>
+<pre><code class="language-js">window.__QA.render();</code></pre>
+<p>Renders one frame without advancing time. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="ready">ready</h2>
+<pre><code class="language-js">window.__QA.ready;</code></pre>
+<p>True once boot has finished. Learn: <a href="../learn.html#verification">verification</a>.</p></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="../GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

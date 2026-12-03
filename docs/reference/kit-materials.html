@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit materials · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="../assets/docs.css">
+<script type="module" src="../assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="../index.html">DOCS</a>
+<a class="nav-item" href="../quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="../quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="../learn.html">LEARN</a>
+<a class="nav-item" href="../guides/add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="../guides/run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="../guides/verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="../guides/deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="./index.html">REFERENCE</a>
+<a class="nav-item" href="../../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>REFERENCE</span><span>Kit materials</span></div>
+  <article class="doc-panel"><h1 id="kit-materials">Kit materials</h1>
+<p>PBR factories and procedural textures shared by all engines. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="makelabeltexture">makeLabelTexture()</h2>
+<pre><code class="language-js">makeLabelTexture(lines, options = {});</code></pre>
+<p>Returns a canvas texture that renders <code>lines</code> as an engine label. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="makegrimetexture">makeGrimeTexture()</h2>
+<pre><code class="language-js">makeGrimeTexture(seed = 3, size = 256);</code></pre>
+<p>Returns a deterministic grime texture for cast surfaces. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="materials">Materials</h2>
+<pre><code class="language-js">new Materials();</code></pre>
+<p>Owns the shared roughness, normal and label textures and creates per-part materials. Dark colours drop normal maps because they would render black. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h3 id="standard">standard()</h3>
+<pre><code class="language-js">materials.standard(color, options = {});</code></pre>
+<p>Returns a <code>MeshStandardMaterial</code>. Accepted options are <code>roughness</code>, <code>metalness</code>, <code>roughnessMap</code>, <code>normalMap</code>, <code>normalScale</code>, <code>map</code>, <code>envMapIntensity</code>, <code>side</code>, <code>emissive</code>, <code>emissiveIntensity</code>, <code>transparent</code>, <code>opacity</code> and <code>depthWrite</code>.</p>
+<h3 id="castiron">castIron()</h3>
+<pre><code class="language-js">materials.castIron(color = 0x3b3d3c);</code></pre>
+<p>Returns satin cast-iron material with the shared cast roughness map.</p>
+<h3 id="castaluminum">castAluminum()</h3>
+<pre><code class="language-js">materials.castAluminum(color = 0xa7a9a4);</code></pre>
+<p>Returns cast aluminium with moderate metalness and roughness variation.</p>
+<h3 id="machinedaluminum">machinedAluminum()</h3>
+<pre><code class="language-js">materials.machinedAluminum(color = 0xc9c9c3);</code></pre>
+<p>Returns brushed, highly metallic aluminium for machined faces.</p>
+<h3 id="forgedsteel">forgedSteel()</h3>
+<pre><code class="language-js">materials.forgedSteel(color = 0x8f9499);</code></pre>
+<p>Returns polished steel for crankshafts, rods and fasteners.</p>
+<h3 id="darksteel">darkSteel()</h3>
+<pre><code class="language-js">materials.darkSteel(color = 0x4e5357);</code></pre>
+<p>Returns dark steel with a softened normal response.</p>
+<h3 id="chrome">chrome()</h3>
+<pre><code class="language-js">materials.chrome(color = 0xe9e8e2);</code></pre>
+<p>Returns a low-roughness mirror finish.</p>
+<h3 id="stainless">stainless()</h3>
+<pre><code class="language-js">materials.stainless(color = 0xb8b3a8, heat = false);</code></pre>
+<p>Returns stainless steel; <code>heat</code> changes the roughness for exhaust parts.</p>
+<h3 id="paint">paint()</h3>
+<pre><code class="language-js">materials.paint(color, options = {});</code></pre>
+<p>Returns a <code>MeshPhysicalMaterial</code> with clearcoat for painted covers.</p>
+<h3 id="wrinkle">wrinkle()</h3>
+<pre><code class="language-js">materials.wrinkle(color = 0x17191a);</code></pre>
+<p>Returns a black wrinkle-finish material for covers and brackets.</p>
+<h3 id="rubber">rubber()</h3>
+<pre><code class="language-js">materials.rubber(color = 0x111214);</code></pre>
+<p>Returns matte rubber with the shared rubber normal map.</p>
+<h3 id="silicone">silicone()</h3>
+<pre><code class="language-js">materials.silicone(color = 0xb84a20);</code></pre>
+<p>Returns a matte orange silicone material for hoses and gaskets.</p>
+<h3 id="plastic">plastic()</h3>
+<pre><code class="language-js">materials.plastic(color, roughness = 0.5);</code></pre>
+<p>Returns low-metalness plastic for intake chambers and covers.</p>
+<h3 id="glass">glass()</h3>
+<pre><code class="language-js">materials.glass(color = 0x93b6be);</code></pre>
+<p>Returns transparent physical glass.</p>
+<h3 id="liner">liner()</h3>
+<pre><code class="language-js">materials.liner();</code></pre>
+<p>Returns a translucent cylinder-liner material for cutaway views.</p>
+<h3 id="emissive">emissive()</h3>
+<pre><code class="language-js">materials.emissive(color, intensity = 2);</code></pre>
+<p>Returns an untonemapped emissive material for markers.</p>
+<h3 id="hazardmaterial">hazardMaterial()</h3>
+<pre><code class="language-js">materials.hazardMaterial();</code></pre>
+<p>Returns the workshop hazard-stripe material.</p>
+<h3 id="screenshot">screenshot()</h3>
+<pre><code class="language-js">materials.screenshot();</code></pre>
+<p>Returns the dark material used for UI screens in the workshop.</p>
+<h2 id="makesurfaceheight">makeSurfaceHeight()</h2>
+<pre><code class="language-js">makeSurfaceHeight({ seed: 1, size: 512, base: 145, blobs: 220, grit: 2000, streak: 0 });</code></pre>
+<p>Generates a height field used to build the normal maps. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="heighttonormal">heightToNormal()</h2>
+<pre><code class="language-js">heightToNormal(heightCanvas, strength = 2.2);</code></pre>
+<p>Converts a height field into a normal-map texture. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="mulberry32">mulberry32()</h2>
+<pre><code class="language-js">mulberry32(seed);</code></pre>
+<p>Returns a deterministic pseudo-random generator. Learn: <a href="../learn.html#kit">kit</a>.</p></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="../GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA library · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="../assets/docs.css">
+<script type="module" src="../assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="../index.html">DOCS</a>
+<a class="nav-item" href="../quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="../quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="../learn.html">LEARN</a>
+<a class="nav-item" href="../guides/add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="../guides/run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="../guides/verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="../guides/deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="./index.html">REFERENCE</a>
+<a class="nav-item" href="../../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>REFERENCE</span><span>QA library</span></div>
+  <article class="doc-panel"><h1 id="qa-library">QA library</h1>
+<p>Headless harness helpers in <code>qa/lib.mjs</code>. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="root">ROOT</h2>
+<pre><code class="language-js">ROOT;</code></pre>
+<p>Absolute path to the repository root. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="out">OUT</h2>
+<pre><code class="language-js">OUT;</code></pre>
+<p>Absolute path to <code>qa/out/</code>. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="baselines">BASELINES</h2>
+<pre><code class="language-js">BASELINES;</code></pre>
+<p>Absolute path to <code>qa/baselines/</code>. Learn: <a href="../learn.html#verification">visual baseline</a>.</p>
+<h2 id="viewport">VIEWPORT</h2>
+<pre><code class="language-js">export const VIEWPORT = { width: 1440, height: 900 };</code></pre>
+<p>Default browser viewport for captures. Learn: <a href="../learn.html#verification">visual baseline</a>.</p>
+<h2 id="chromepath">chromePath()</h2>
+<pre><code class="language-js">chromePath();</code></pre>
+<p>Returns the first installed Chrome or Chromium path, or throws. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="ensuredir">ensureDir()</h2>
+<pre><code class="language-js">ensureDir(dir);</code></pre>
+<p>Creates a directory recursively and returns its path. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="launch">launch()</h2>
+<pre><code class="language-js">launch({ viewport: VIEWPORT, deviceScaleFactor: 1 });</code></pre>
+<p>Starts Vite on a free port and headless Chrome. Returns <code>{ open, close, page, baseUrl, issues, browser }</code>. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="report">report()</h2>
+<pre><code class="language-js">report(title, rows);</code></pre>
+<p>Prints a padded check table. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="writejson">writeJson()</h2>
+<pre><code class="language-js">writeJson(file, data);</code></pre>
+<p>Writes indented JSON and creates parent directories. Learn: <a href="../learn.html#verification">verification</a>.</p></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="../GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

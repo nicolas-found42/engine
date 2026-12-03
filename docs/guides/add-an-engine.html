@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add an engine · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="../assets/docs.css">
+<script type="module" src="../assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="../index.html">DOCS</a>
+<a class="nav-item" href="../quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="../quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="../learn.html">LEARN</a>
+<a class="nav-item active" href="./add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="./run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="./verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="./deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="../reference/index.html">REFERENCE</a>
+<a class="nav-item" href="../../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>GUIDES</span><span>Add an engine</span></div>
+  <article class="doc-panel"><h1 id="add-an-engine">Add an engine</h1>
+<p>End result: a new engine module mounted in the <a href="../reference/engine-registry.html#engines">engine registry</a> with passing mechanism checks and recorded visual baselines.</p>
+<h2 id="what-it-assumes">What it assumes</h2>
+<ul><li><a href="../learn.html#engine-module">engine module</a> and <a href="../learn.html#crank-train">crank train</a>.</li><li><a href="../learn.html#scene-graph">scene graph</a> and <a href="../learn.html#part-registry-and-interaction">part registry</a>.</li></ul>
+<h2 id="steps">Steps</h2>
+<ol><li>Create <code>src/engines/&lt;id&gt;/</code> with <code>config.js</code>, <code>kin.js</code>, <code>bottom.js</code>, <code>top.js</code>, <code>ext.js</code>, <code>Engine.js</code>, <code>index.js</code>. Put every sourced dimension in <code>config.js</code>; mark inferred values as modelling approximations.</li><li>Export <a href="../reference/engine-module.html#meta"><code>meta</code></a> and <a href="../reference/engine-module.html#create"><code>create()</code></a> from <code>index.js</code>. Return <code>root</code>, <code>update(dt, rpm)</code>, <code>mechanismCheck(angleDeg)</code> and <a href="../reference/engine-module.html#measurefiringorder"><code>measureFiringOrder()</code></a>.</li><li>Register the module in <code>src/engines/index.js</code> by adding it to <a href="../reference/engine-registry.html#engines"><code>ENGINES</code></a>.</li><li>Add a layout diagram to <code>menuArt.js</code>. The generic layout helper takes a cylinder count, bank angle and radial flag.</li><li>Run the checks and review the renders.</li></ol>
+<pre><code class="language-sh">npm run build
+node qa/mechanism.mjs --engine=&lt;id&gt;
+node qa/capture.mjs &lt;id&gt; --out=qa/out/review/&lt;id&gt; --view=hero,front,closeup,cutaway,exploded
+node qa/visual.mjs --engine=&lt;id&gt; --update</code></pre>
+<h2 id="complete-result">Complete result</h2>
+<p>A module that measures its own <a href="../learn.html#firing-order">firing order</a> from live meshes, survives cutaway and explode, and appears in the engine menu.</p>
+<pre><code class="language-js">import { getEngineModule } from &#39;./src/engines/index.js&#39;;
+const mod = getEngineModule(&#39;&lt;id&gt;&#39;);
+if (!mod) throw new Error(&#39;module not registered&#39;);
+console.log(mod.meta.id, mod.meta.firing.chips.join(&#39;-&#39;));</code></pre>
+<p>The <a href="./verify-a-model-visually.html">visual review guide</a> covers the screenshot loop in detail.</p></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="../GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

@@ -25,6 +25,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run docs:build
+      - run: npm run docs:check
+      - run: git diff --exit-code -- docs
       # Project Pages serve under /<repo>/, so Vite must emit that asset prefix.
       - run: npm run build -- --base=/${{ github.event.repository.name }}/
       - uses: actions/configure-pages@v5

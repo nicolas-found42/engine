@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review a model visually · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="../assets/docs.css">
+<script type="module" src="../assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="../index.html">DOCS</a>
+<a class="nav-item" href="../quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="../quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="../learn.html">LEARN</a>
+<a class="nav-item" href="./add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="./run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item active" href="./verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="./deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="../reference/index.html">REFERENCE</a>
+<a class="nav-item" href="../../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>GUIDES</span><span>Review a model visually</span></div>
+  <article class="doc-panel"><h1 id="review-a-model-visually">Review a model visually</h1>
+<p>End result: a set of deterministic screenshots you have actually looked at, plus fixes for what they show.</p>
+<h2 id="what-it-assumes">What it assumes</h2>
+<ul><li><a href="../learn.html#verification">mechanism check</a> and <a href="../learn.html#verification">visual baseline</a>.</li><li><a href="../learn.html#part-registry-and-interaction">part registry</a> for cutaway and explode.</li></ul>
+<h2 id="steps">Steps</h2>
+<ol><li>Capture fixed views with frozen time:</li></ol>
+<pre><code class="language-sh">node qa/capture.mjs v6 --out=qa/out/review/v6 --view=hero,front,closeup,cutaway,exploded</code></pre>
+<ol><li>Look at every PNG. Check for floating parts, unconnected hoses, blank faces and mounts that miss the dyno pads. Separated parts in the exploded view and ghosted shells in cutaway are intentional.</li></ol>
+<ol><li>Fix the geometry, then recapture the same views. Repeat until the defects are gone.</li></ol>
+<ol><li>Rewrite the baselines only after the review:</li></ol>
+<pre><code class="language-sh">node qa/visual.mjs --engine=v6 --update</code></pre>
+<h2 id="complete-result">Complete result</h2>
+<pre><code class="language-js">import { VIEWS, CRANK_ANGLE_DEG } from &#39;./qa/views.mjs&#39;;
+if (!VIEWS.some((v) =&gt; v.id === &#39;hero&#39;)) throw new Error(&#39;hero view missing&#39;);
+console.log(`${VIEWS.length} views at ${CRANK_ANGLE_DEG} degrees`);</code></pre>
+<p><a href="../reference/qa-api.html#window-qa"><code>window.__QA</code></a> freezes simulation time. <a href="../reference/qa-api.html#setcrank"><code>setCrank()</code></a> and <a href="../reference/qa-api.html#setcamera"><code>setCamera()</code></a> make the capture repeatable. Pixel comparison alone cannot judge whether a part looks right; use it after the visual pass.</p></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="../GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

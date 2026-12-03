@@ -44,7 +44,16 @@ npm run preview
 
 The `main` branch is deployed automatically to GitHub Pages by
 `.github/workflows/deploy.yml` (Vite is built with the `/<repo>/` base path). The live site is
-<https://nicolas-found42.github.io/engine/>.
+<https://nicolas-found42.github.io/engine/>, and the documentation site is
+<https://nicolas-found42.github.io/engine/docs/>.
+
+## Documentation
+
+- [Docs home](https://nicolas-found42.github.io/engine/docs/) — quick starts, Learn, Guides and Reference.
+- [`docs/GLOSSARY.md`](docs/GLOSSARY.md) fixes the vocabulary used across the site.
+- [`docs/research/new-engines.md`](docs/research/new-engines.md) indexes the sourced dimensions and remaining approximations for the ten added layouts.
+
+The static site is generated from the Markdown sources by `npm run docs:build` and verified by `npm run docs:check` in CI. Both run before every Pages deployment.
 
 ## Controls
 

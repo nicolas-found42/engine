@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual ID notes — BMW S85B50 for procedural Three.js modelling · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="../../index.html">DOCS</a>
+<a class="nav-item" href="../../quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="../../quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="../../learn.html">LEARN</a>
+<a class="nav-item" href="../../guides/add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="../../guides/run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="../../guides/verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="../../guides/deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="../../reference/index.html">REFERENCE</a>
+<a class="nav-item" href="../../../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>RESEARCH</span><span>Visual ID notes — BMW S85B50 for procedural Three.js modelling</span></div>
+  <article class="doc-panel"><h1 id="visual-id-notes-bmw-s85b50-for-procedural-three-js-modelling">Visual ID notes — BMW S85B50 for procedural Three.js modelling</h1>
+<p>Decision supported: <strong>mechanically accurate, high-fidelity procedural V10</strong> in the style of <code>src/engines/v8/</code> and <code>src/engines/inline4/</code> (single <code>config.js</code> of physical constants + geometry builders + <code>index.js</code> meta). All geometry generated in code; no image textures loaded (in-memory procedural noise for the plenum texture only, if needed).</p>
+<h2 id="1-instant-visual-identifiers-what-a-viewer-must-recognise">1. Instant visual identifiers (what a viewer must recognise)</h2>
+<p>silver ITB housings with a per-bank actuator/linkage rail. Best references: <code>shot-14</code> (head-on, ten black bellmouths), <code>shot-15</code> (one bank cover-off, five silver bodies), <code>shot-17</code> (plan view, two rows of five, brass/gold trumpets), <code>shot-22</code> (black trumpets cascading in V). Colour of trumpets varies between photos: black in shots 14/15/16/22, gold/brass in shot-17 — likely lighting/finish variation; model black with metallic rims as the safer default. <strong>10 ITBs is the single most important cue.</strong></p>
+<p>each five-cylinder bank with a narrow central gap; each has an outer ribbed intake hose and a metal clamp. Textured matte black in the in-car shots (01, 03, 05, 06), glossy black in display engines (04, 05). M badge on one, silver *V10* script on the other, BMW roundel on some variants. &quot;Carbon-fibre-looking&quot;: the coarse pebbled finish reads like CFRP in shots 01/03/10/23, but the actual material is <strong>unverified</strong> (secondary sources alternately say carbon-fibre-reinforced plastic or magnesium). Model as a dark textured composite surface; do not assert a material in UI copy.</p>
+<p>(2 per bank) but <strong>2 long cast-aluminium cam covers</strong>, one per bank (BMW PDF &quot;Cylinder Head Cover&quot;). Several photos show four distinct *cover-like zones* because each bank&#39;s cover has separate ribbed/coil sections, but that is not four covers. Recommendation: model two long silver covers with two cam lobes per cylinder under each; if the brief&#39;s &quot;4 cam covers&quot; must be honoured visually, split each bank cover into two cosmetic segments while keeping 2 physical head covers — record this as a stylisation.</p>
+<p>cams are gear-driven from the intake sprockets (first-party BMW PDF). Externally only a <strong>serpentine accessory belt</strong> is visible: large crank damper low/centre, multiple idlers and tensioners, finned alternator, A/C compressor, water pump. Visible in shots 04, 10, 11, 12, 18, 20, 21; the only chain view is <code>shot-02</code> upper-right (front cover off, central crank sprocket + chains). Model: covered chains with a small exposed sprocket detail at the timing end, plus a full front belt routing.</p>
+<p>into a collector and near-engine catalyst (<code>shot-05</code>, <code>shot-12</code>, <code>shot-13</code>, <code>shot-16</code>, <code>shot-20</code>). Heat-tinted/orange when hot on the dyno (<code>shot-19</code>).</p>
+<ol><li><strong>Ten individual throttle bodies / trumpets.</strong> Five per bank, in the valley, sitting on</li><li><strong>Two separate bank plenums, not one central manifold.</strong> Sculpted shell-like covers over</li><li><strong>Cam covers and the &quot;4 cam covers&quot; phrase.</strong> Mechanically the S85 has <strong>4 camshafts</strong></li><li><strong>Belt vs chain.</strong> Two internal single-row timing chains drive the intake cams; exhaust</li><li><strong>5-into-1 stainless headers</strong>, one per bank, polished/silver, sweeping down and back</li></ol>
+<h2 id="2-colour-palette-procedural-materials">2. Colour palette (procedural materials)</h2>
+<p>trumpets (usually), wiring looms.</p>
+<p>linkage rails, brackets, fasteners, alternator.</p>
+<p>brass/gold trumpets in <code>shot-17</code>; brass coil contacts in <code>shot-14</code>/<code>shot-16</code>.</p>
+<p>script, blue/white roundel, blue/white oil cap, small green/teal tensioner ring (<code>shot-04</code>), green PCB on the exposed ECU module (<code>shot-16</code>), yellow caps, red jump-start terminal in-car.</p>
+<ul><li><strong>Matte dark charcoal / black</strong> — intake plenums, hoses, coil modules, belts, pulleys,</li><li><strong>Natural silver / light grey aluminium</strong> — block, heads, cam covers, ITB housings,</li><li><strong>Polished stainless</strong> — exhaust primaries and collectors.</li><li><strong>Warm gold/bronze tint</strong> on bare aluminium under show lighting (<code>shot-04</code>, <code>shot-05</code>);</li><li><strong>Accents:</strong> BMW M tricolour (blue/pale-blue + red) and silver *M* badge, chrome *V10*</li></ul>
+<h2 id="3-proportions-and-placement-cues">3. Proportions and placement cues</h2>
+<p>measurements, refs.md). Front accessory end visually dense; rear/clutch end relatively plain.</p>
+<p>narrow asymmetric rods; five bores per bank.</p>
+<p>staggered front-to-rear so a head-on view shows a cascade rather than one straight row.</p>
+<p>edge; oil filler on one cover.</p>
+<p>represent it in the firing chips/HUD and in crank phasing, not in geometry.</p>
+<ul><li>Broad, compact V: roughly 749 mm long × 686 mm wide × 686 mm high (unverified owner</li><li>Banks at ±45° from vertical; front-to-rear cylinder pitch governed by bore 92 mm and</li><li>Intake trumpet mouths sit high in the valley, slightly inboard of the cam covers, and are</li><li>Cam covers sit outboard and low relative to the plenums; plug coils on the cover&#39;s inner</li><li>No visible balance shaft; uneven 90/54 firing is a signature but cannot be &quot;seen&quot; —</li></ul>
+<h2 id="4-mapping-to-the-repo-s-existing-engines">4. Mapping to the repo&#39;s existing engines</h2>
+<p>Keep the <code>v8</code> architecture: <code>config.js</code> exports <code>DIM</code>, <code>BANKS</code>, <code>CYLINDERS</code>, <code>FIRING_SEQUENCE</code>, <code>valveState</code>, <code>pistonKinematics</code>, <code>bankPoint</code>, <code>bankQuaternion</code>. Differences for V10:</p>
+<p>bank index (derived — refs.md §4), <code>crankRadius = 0.0376</code>, <code>rodLength = 0.1407</code>, <code>bankAngle = 45°</code>, <code>redline = 8250</code>, <code>firingOrder = [1,6,5,10,2,7,3,8,4,9]</code>.</p>
+<p>are intentional, so HUD firing chips must not assume a constant 72° interval.</p>
+<p>Double-VANOS represented as a small phase offset on both cams.</p>
+<p>cams under two covers, two 5-into-1 headers, front serpentine belt with idlers.</p>
+<ul><li>5 cylinders per bank, <code>cylZ</code> five stations; <code>pinPhases</code> = <code>[0,72,288,144,216]°</code> per</li><li><code>powerAngle</code> per cylinder from refs.md §4, sorted into <code>FIRING_SEQUENCE</code>; unequal gaps</li><li>Cam event durations/lift: use 268/260° and 11.7/11.5 mm (medium confidence) with</li><li>Extra geometry modules: 10 ITBs + linkage rails, two textured plenums with badges, four</li></ul>
+<h2 id="5-gaps-cautions">5. Gaps / cautions</h2>
+<p>mathematically forced by the published firing order + 90/54 intervals + sequential numbering, but no source states it verbatim — label as derived.</p>
+<p>only.</p>
+<p>plenums a single intake manifold.</p>
+<ul><li>No factory cutaway of pistons/rods/crank; the derived front-to-rear crank throw order is</li><li>Plenum material, overall dimensions, rod length and stock valve lift are secondary-source</li><li><code>shot-08</code> (Commons &quot;BMW M6 engine&quot;) does not look like an S85 — excluded.</li><li>Do not claim a balance shaft; do not claim Valvetronic (S85 has none); do not call the</li></ul></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="../../GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

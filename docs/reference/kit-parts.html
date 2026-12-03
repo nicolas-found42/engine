@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit part registry · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="../assets/docs.css">
+<script type="module" src="../assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="../index.html">DOCS</a>
+<a class="nav-item" href="../quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="../quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="../learn.html">LEARN</a>
+<a class="nav-item" href="../guides/add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="../guides/run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="../guides/verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="../guides/deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="./index.html">REFERENCE</a>
+<a class="nav-item" href="../../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>REFERENCE</span><span>Kit part registry</span></div>
+  <article class="doc-panel"><h1 id="kit-part-registry">Kit part registry</h1>
+<p>Click targets, exploded offsets and cutaway shells. Learn: <a href="../learn.html#part-registry-and-interaction">part registry</a>.</p>
+<h2 id="partregistry">PartRegistry</h2>
+<pre><code class="language-js">new PartRegistry();</code></pre>
+<p>Holds the registered parts, the selected part, and animated explode and cutaway factors. Learn: <a href="../learn.html#part-registry-and-interaction">part registry</a>.</p>
+<h3 id="add">add()</h3>
+<pre><code class="language-js">registry.add(id, options);</code></pre>
+<p>Registers a group with <code>name</code>, <code>subtitle</code>, <code>description</code>, <code>specs</code>, <code>group</code>, <code>explode</code>, <code>shellMaterials</code>, <code>anchor</code> and <code>category</code>.</p>
+<h3 id="finalize">finalize()</h3>
+<pre><code class="language-js">registry.finalize();</code></pre>
+<p>Collects each part&#39;s renderable materials, shell meshes and click anchor after the engine is built.</p>
+<h3 id="update">update()</h3>
+<pre><code class="language-js">registry.update(dt, elapsed);</code></pre>
+<p>Advances explode and cutaway with a frame-rate-independent curve and pulses the selected part.</p>
+<h3 id="partforobject">partForObject()</h3>
+<pre><code class="language-js">registry.partForObject(object);</code></pre>
+<p>Walks up the scene graph from a picked mesh to its registered part.</p>
+<h3 id="get">get()</h3>
+<pre><code class="language-js">registry.get(id);</code></pre>
+<p>Returns a part by id, or <code>null</code>.</p>
+<h3 id="setselected">setSelected()</h3>
+<pre><code class="language-js">registry.setSelected(part);</code></pre>
+<p>Highlights one part with an emissive pulse and clears the previous selection.</p>
+<h3 id="setexploded">setExploded()</h3>
+<pre><code class="language-js">registry.setExploded(flag);</code></pre>
+<p>Sets the exploded-view target.</p>
+<h3 id="setcutaway">setCutaway()</h3>
+<pre><code class="language-js">registry.setCutaway(flag);</code></pre>
+<p>Sets the cutaway target; exterior shells fade to 0.115 opacity.</p>
+<h3 id="selectedanchorworld">selectedAnchorWorld</h3>
+<pre><code class="language-js">registry.selectedAnchorWorld;</code></pre>
+<p>Returns the selected part&#39;s anchor in world space, or <code>null</code>.</p></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="../GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

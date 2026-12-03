@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick start · embed · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="./assets/docs.css">
+<script type="module" src="./assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="./index.html">DOCS</a>
+<a class="nav-item" href="./quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item active" href="./quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="./learn.html">LEARN</a>
+<a class="nav-item" href="./guides/add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="./guides/run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="./guides/verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="./guides/deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="./reference/index.html">REFERENCE</a>
+<a class="nav-item" href="../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>QUICK-START-EMBED.HTML</span><span>Quick start · embed</span></div>
+  <article class="doc-panel"><h1 id="quick-start-embed">Quick start · embed</h1>
+<p>End result: one engine mounted in a Three.js scene you own, with no dyno stand and no app UI.</p>
+<h2 id="install">Install</h2>
+<pre><code class="language-sh">npm install three</code></pre>
+<p>The engine modules import <code>three</code> directly. Copy <code>src/engines/&lt;id&gt;/</code>, <code>src/kit/</code> and the <code>index.html</code> shaders into your project, or keep this repository as the dependency.</p>
+<h2 id="mount-the-module">Mount the module</h2>
+<pre><code class="language-js">import * as THREE from &#39;three&#39;;
+import { Materials } from &#39;./src/kit/materials.js&#39;;
+import { PartRegistry } from &#39;./src/kit/parts.js&#39;;
+import { getEngineModule } from &#39;./src/engines/index.js&#39;;
+
+const scene = new THREE.Scene();
+const materials = new Materials();
+const registry = new PartRegistry();
+
+const mod = getEngineModule(&#39;inline6&#39;);
+const engine = mod.create({ scene, materials, registry });
+registry.finalize();
+
+scene.add(engine.root);
+engine.update(1 / 60, 3000);</code></pre>
+<p><a href="./reference/kit-materials.html#materials"><code>Materials</code></a> owns the PBR library. <a href="./reference/kit-parts.html#partregistry"><code>PartRegistry</code></a> owns click targets, cutaway and explode state. <a href="./reference/engine-registry.html#getenginemodule"><code>getEngineModule</code></a> resolves an id, and <a href="./reference/engine-module.html#create"><code>create()</code></a> builds the engine into your <a href="./learn.html#scene-graph">scene graph</a>.</p>
+<p>Call <a href="./reference/kit-parts.html#finalize"><code>registry.finalize()</code></a> after creation so part materials and anchors are collected.</p>
+<h2 id="advance-the-engine">Advance the engine</h2>
+<pre><code class="language-js">let last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  engine.update(dt, 3000);
+  registry.update(dt, now / 1000);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);</code></pre>
+<p><a href="./reference/engine-module.html#create"><code>create()</code></a> returns the live engine object. Its <code>update(dt, rpm)</code> method advances the <a href="./learn.html#simulation-clock">simulation clock</a> and poses the mechanism. <a href="./reference/kit-parts.html#update"><code>PartRegistry.update()</code></a> animates cutaway and exploded transitions.</p>
+<h2 id="dispose">Dispose</h2>
+<pre><code class="language-js">engine.dispose();
+scene.remove(engine.root);</code></pre>
+<p>Dispose before mounting another module. Shared kit textures are flagged and survive disposal.</p>
+<h2 id="next">Next</h2>
+<ul><li><a href="./learn.html">Learn</a> starts with the problem this project solves.</li><li><a href="./reference/index.html">Reference</a> has an entry for each export used above.</li></ul></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="./GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

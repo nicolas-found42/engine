@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual notes — Audi 2.5 TFSI inline-five (DAZA/DNWA) · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="../../assets/docs.css">
+<script type="module" src="../../assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="../../index.html">DOCS</a>
+<a class="nav-item" href="../../quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="../../quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="../../learn.html">LEARN</a>
+<a class="nav-item" href="../../guides/add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="../../guides/run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="../../guides/verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="../../guides/deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="../../reference/index.html">REFERENCE</a>
+<a class="nav-item" href="../../../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>RESEARCH</span><span>Visual notes — Audi 2.5 TFSI inline-five (DAZA/DNWA)</span></div>
+  <article class="doc-panel"><h1 id="visual-notes-audi-2-5-tfsi-inline-five-daza-dnwa">Visual notes — Audi 2.5 TFSI inline-five (DAZA/DNWA)</h1>
+<p>Derived from the inspected shots listed in <code>screenshots.md</code>. These are visual-identification cues for a procedural model, not a substitute for the measured values in <code>refs.md</code>.</p>
+<h2 id="silhouette-and-layout">Silhouette and layout</h2>
+<ul><li>One <strong>long, narrow cylinder bank</strong>: 5 bores on <strong>88 mm pitch</strong> → ≈352 mm between outer bore centres, whole engine <strong>&lt;500 mm</strong> long (Audi) / 494 mm on the Gen-1 ATZ section. This is the defining silhouette: distinctly longer than the repo&#39;s inline-4 (4 × 94 mm) but much shorter than a V8.</li><li>Mounted <strong>transversely</strong> in the car, so the head reads left-to-right in the bay; the crank axis is the long axis of the engine. In the Three.js frame used by <code>src/engines/inline4/config.js</code>, keep crank axis = Z, cylinders stacked along Z, cylinder 1 at the front (belt) end, cylinder axis = Y.</li><li><strong>Front/accessory end:</strong> large Ø161 mm damper + single ribbed Poly-V belt with coolant/alternator/A-C pulleys and tensioner in <strong>one plane</strong> (SSP p. 20). No external timing belt here.</li><li><strong>Rear/gearbox end:</strong> compact two-stage <strong>chain</strong> cover, cam adjusters and HP fuel pump drive; on the installed car this is the firewall/turbo side.</li><li><strong>Exhaust/turbo side:</strong> single turbo buried at the rear of the head under a dimpled/embossed silver heat shield; integrated twin-scroll manifold bolted to the head (EVO), close-coupled pre-cat immediately downstream. In shots 01–03 the intake and airbox are on the opposite, radiator side.</li><li><strong>Intake side:</strong> two-part aluminium manifold under a long plastic cover with <strong>five ribs</strong> and Audi rings / &quot;TFSI&quot; badge; large ribbed airbox and black charge hose with bellows + metal clamps crossing the top of the bay.</li></ul>
+<h2 id="cylinder-head-cover">Cylinder head / cover</h2>
+<p>- 8J TT RS / early 8V: <strong>black acoustic/plastic cover</strong> with four rings + &quot;TFSI&quot;, five triangular vents exposing a red cam cover beneath (shot 02). - 8V.5 / DAZA RS3: <strong>red/orange &quot;RS 3&quot; cover</strong> with a silver plaque reading &quot;2.5 TFSI&quot; and rings (shots 05–07). - Bare SSP engine: plain dark plastic cover, five coil caps, round oil-filler cap at one end, rectangular breather module at the other (shot 16).</p>
+<ul><li>Long <strong>single aluminium head casting</strong> over all five bores; five exhaust/intake ports in a row at 88 mm pitch (SSP p. 10). DOHC, roller finger followers, 4 valves/cyl, cam adjusters at one end; small red sensor connectors on the head/coolant outlet (SSP p. 39).</li><li>Cover variants:</li><li>Five black coil tops / coil cover pads in a line are the quickest count cue in every installed photo.</li></ul>
+<h2 id="materials-colours">Materials / colours</h2>
+<ul><li>Crankcase: <strong>silver-grey cast aluminium</strong>, ribbed, with cross-bolted main caps; APS plasma-coated bores (rough grey surface, no liners). Magnesium upper pan + aluminium lower pan (two-piece, bolted flange).</li><li>Head: light silver-grey cast/machined aluminium; cam cover: satin red or textured black plastic; intake plenum: grey/black textured plastic with silver trim/decals.</li><li>Steel: dark forged crank and rods, bright machined journals; aluminium pistons with anti-friction coated skirts; silver hose clamps and small fasteners.</li><li>Rubber/plastic: black ribbed intake hose, bellows, corrugated loom sleeves, coolant bottle (translucent white, blue caps), black serpentine belt.</li><li>Accents: red cover / red sensor connectors, yellow dipstick ring, green electrical connector — useful small colour pops in an otherwise grey/black engine.</li></ul>
+<h2 id="machine-derived-checks-for-the-model">Machine-derived checks for the model</h2>
+<ul><li>Firing interval 144°; per-cylinder pin phases in cylinder order 1..5 = 0°, 216°, 144°, 72°, 288° (so the physical throw order along the crank is 1, 4, 3, 2, 5 at 72° increments). Cylinders 1→2→4→5→3 fire at crank angles 0/144/288/432/576°.</li><li>Rod 144 mm with 46.4 mm crank radius and 92.8 mm stroke; piston pin offset 0.5 mm from piston centre (SSP) — negligible visually but easy to include.</li><li>Valve heads 33.85 mm intake / 28.0 mm exhaust; lift 10.7 / 10.0 mm; tilt not sourced — use the repo&#39;s existing ~22° valve tilt as an estimate, flagged unverified.</li><li>Deck height 220 mm is inherited from Gen-1 EA855, not printed for DAZA; keep it flagged in code comments.</li></ul>
+<h2 id="gaps">Gaps</h2>
+<ul><li>No clean standalone bare-engine photograph from DAZA with all plumbing attached was found; SSP renders are the best substitute.</li><li>No DAZA-specific width/height/pan-depth numbers; no source for valve-timing events on DAZA (only Gen-1 at 1 mm lift and DAZA AVS durations/phasers).</li><li>Turbo maker not in Audi documents; aftermarket/OE-parts evidence points to BorgWarner B03G (conflict with a &quot;Gen2 IHI&quot; claim noted in <code>refs.md</code>).</li><li>One secondary source claims an electronic wastegate on DAZA; Audi SSP661 describes a vacuum wastegate with N75. Model the vacuum actuator.</li><li>Comparison shots 08–09 are old five-cylinder engines with 2 valves/cyl and a belt drive; do not copy their valvetrain or boost hardware.</li></ul></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="../../GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

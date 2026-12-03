@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy to GitHub Pages · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="../assets/docs.css">
+<script type="module" src="../assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="../index.html">DOCS</a>
+<a class="nav-item" href="../quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="../quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="../learn.html">LEARN</a>
+<a class="nav-item" href="./add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="./run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="./verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item active" href="./deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="../reference/index.html">REFERENCE</a>
+<a class="nav-item" href="../../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>GUIDES</span><span>Deploy to GitHub Pages</span></div>
+  <article class="doc-panel"><h1 id="deploy-to-github-pages">Deploy to GitHub Pages</h1>
+<p>End result: every commit on <code>main</code> becomes a live site at <code>https://nicolas-found42.github.io/engine/</code>.</p>
+<h2 id="what-it-assumes">What it assumes</h2>
+<ul><li><a href="../learn.html#deployment">deployment</a>.</li></ul>
+<h2 id="steps">Steps</h2>
+<ol><li>Keep the workflow at <code>.github/workflows/deploy.yml</code>. It triggers on <code>push</code> to <code>main</code> and on manual dispatch.</li><li>Build with the project base path. Vite must emit <code>/engine/assets/...</code>, not <code>/assets/...</code>.</li></ol>
+<pre><code class="language-sh">npm run docs:check
+npm run build -- --base=/engine/</code></pre>
+<ol><li>Enable Pages with GitHub Actions as the source once, in repository settings. The workflow uploads <code>dist/</code> and deploys it.</li></ol>
+<h2 id="complete-result">Complete result</h2>
+<pre><code class="language-sh">git status -sb
+gh run list --limit 1</code></pre>
+<p>A clean working tree and a successful <code>Deploy to GitHub Pages</code> run are the result. The site serves both the app and these docs from one origin; the app links to <code>docs/</code>.</p>
+<p>The hand-written <a href="../reference/package-scripts.html#deploy-yml"><code>deploy.yml</code></a> entry lists the steps and permissions.</p></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="../GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

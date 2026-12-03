@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Package scripts · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="../assets/docs.css">
+<script type="module" src="../assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="../index.html">DOCS</a>
+<a class="nav-item" href="../quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="../quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="../learn.html">LEARN</a>
+<a class="nav-item" href="../guides/add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="../guides/run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="../guides/verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="../guides/deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="./index.html">REFERENCE</a>
+<a class="nav-item" href="../../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>REFERENCE</span><span>Package scripts</span></div>
+  <article class="doc-panel"><h1 id="package-scripts">Package scripts</h1>
+<p>Commands defined in <code>package.json</code>, plus the deployment workflow. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="npm-run-dev">npm run dev</h2>
+<pre><code class="language-sh">npm run dev</code></pre>
+<p>Starts Vite for local development. Learn: <a href="../learn.html#the-test-cell-and-the-problem">test cell</a>.</p>
+<h2 id="npm-run-build">npm run build</h2>
+<pre><code class="language-sh">npm run build</code></pre>
+<p>Writes the production bundle to <code>dist/</code>. Learn: <a href="../learn.html#deployment">deployment</a>.</p>
+<h2 id="npm-run-preview">npm run preview</h2>
+<pre><code class="language-sh">npm run preview</code></pre>
+<p>Serves the production bundle locally. Learn: <a href="../learn.html#deployment">deployment</a>.</p>
+<h2 id="npm-run-qa-mechanism">npm run qa:mechanism</h2>
+<pre><code class="language-sh">npm run qa:mechanism</code></pre>
+<p>Measures rods, cams, firing, crank speed, explode and cutaway from the live scene. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="npm-run-qa-perf">npm run qa:perf</h2>
+<pre><code class="language-sh">npm run qa:perf</code></pre>
+<p>Measures draw calls, triangles, render time and leaks. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="npm-run-qa-visual">npm run qa:visual</h2>
+<pre><code class="language-sh">npm run qa:visual</code></pre>
+<p>Compares ten fixed views per engine with recorded baselines. Learn: <a href="../learn.html#verification">visual baseline</a>.</p>
+<h2 id="npm-run-qa-visual-update">npm run qa:visual:update</h2>
+<pre><code class="language-sh">npm run qa:visual:update</code></pre>
+<p>Rewrites the visual baselines. Review the renders first. Learn: <a href="../learn.html#verification">visual baseline</a>.</p>
+<h2 id="npm-run-qa-dogfood">npm run qa:dogfood</h2>
+<pre><code class="language-sh">npm run qa:dogfood</code></pre>
+<p>Drives the real UI through every control and layout. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="npm-run-qa">npm run qa</h2>
+<pre><code class="language-sh">npm run qa</code></pre>
+<p>Runs mechanism, perf, visual and dogfood in order. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="npm-run-docs-build">npm run docs:build</h2>
+<pre><code class="language-sh">npm run docs:build</code></pre>
+<p>Regenerates the static docs pages and <code>docs/urls.txt</code> from the Markdown sources. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="npm-run-docs-check">npm run docs:check</h2>
+<pre><code class="language-sh">npm run docs:check</code></pre>
+<p>Runs the examples, coverage, cross-link, link and redirect checks. Learn: <a href="../learn.html#verification">verification</a>.</p>
+<h2 id="deploy-yml">deploy.yml</h2>
+<pre><code class="language-yaml">on:
+  push:
+    branches: [main]</code></pre>
+<p>Builds Vite with <code>/&lt;repo&gt;/</code> as the base path and publishes <code>dist/</code> to GitHub Pages. Learn: <a href="../learn.html#deployment">deployment</a>.</p></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="../GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

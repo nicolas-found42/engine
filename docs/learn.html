@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="./assets/docs.css">
+<script type="module" src="./assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="./index.html">DOCS</a>
+<a class="nav-item" href="./quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="./quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item active" href="./learn.html">LEARN</a>
+<a class="nav-item" href="./guides/add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="./guides/run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="./guides/verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="./guides/deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="./reference/index.html">REFERENCE</a>
+<a class="nav-item" href="../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>LEARN.HTML</span><span>Learn</span></div>
+  <article class="doc-panel"><h1 id="learn">Learn</h1>
+<p>Learn is the first journey through the project. It names the problems, then teaches every concept in the order that makes the next one readable. Each concept has one home here: its <code>##</code> heading.</p>
+<h2 id="the-test-cell-and-the-problem">The test cell and the problem</h2>
+<p>A static 3D model cannot show whether an engine works. A piston must reach the right place at the right crank angle, a cam must turn at half crank speed, and the same mechanism must stay connected at 8,000 rpm. Screenshots cannot prove that by themselves.</p>
+<p>Test Cell 07 is a workshop scene with a dynamometer cradle. The app mounts one of thirteen engines into it and runs a smoothed speed setpoint. The problem it solves is comparison: put very different mechanisms in one frame, pose them from their own physics, and measure the result from the live scene.</p>
+<details class="aside"><summary>Detail — safe to skip on first read</summary><p>The thirteen layouts are listed in the <a href="./quick-start-app.html">app quick start</a>. Their sourced dimensions live in <code>docs/research/new-engines.md</code> in the repository; the numbers are evidence, not a second home for the concept.</p></details>
+<h2 id="engine-module">Engine module</h2>
+<p>An engine module solves the problem of variation. The app does not branch on engine type. It asks a module for a description and a factory, then drives the returned object.</p>
+<p><a href="./reference/engine-module.html#meta"><code>meta</code></a> describes the menu card, HUD, redline and firing chips. <a href="./reference/engine-module.html#create"><code>create()</code></a> builds the geometry and returns the live engine. <a href="./reference/engine-registry.html#engines"><code>ENGINES</code></a> holds the modules in menu order, and <a href="./reference/engine-registry.html#getenginemodule"><code>getEngineModule</code></a> resolves an id.</p>
+<pre><code class="language-js">import { ENGINES, getEngineModule } from &#39;./src/engines/index.js&#39;;
+const ids = ENGINES.map((mod) =&gt; mod.meta.id);
+if (ids.length !== 13) throw new Error(`expected 13 engines, got ${ids.length}`);
+if (getEngineModule(&#39;v10&#39;).meta.id !== &#39;v10&#39;) throw new Error(&#39;registry lookup failed&#39;);
+console.log(ids.join(&#39; &#39;));</code></pre>
+<p>This unlocks a uniform <a href="#scene-graph">scene graph</a>: the app never needs to know how any one engine is built.</p>
+<h2 id="crank-train">Crank train</h2>
+<p>A crank train is the pistons, rods and crankshaft as one moving assembly. A rod stays attached only when its small end follows the piston pin and its big end follows the crank pin at the same instant. The two endpoints are solved from the same angle every frame.</p>
+<pre><code class="language-js">import { pinXY, DIM } from &#39;./src/engines/inline4/config.js&#39;;
+const pin = pinXY({ phase: 0 }, Math.PI / 2);
+const r = Math.hypot(pin.x, pin.y);
+if (Math.abs(r - DIM.crankR) &gt; 1e-9) throw new Error(&#39;pin left its circle&#39;);
+console.log(`crank radius ${(r * 1000).toFixed(1)} mm`);</code></pre>
+<p>Radial engines replace one slider-crank with a master rod and eight articulated rods. The VR6 uses staggered pins and a lateral offset. Both still obey the same rule: every pin is a live point in the <a href="#scene-graph">scene graph</a>.</p>
+<h2 id="firing-order">Firing order</h2>
+<p>Firing order is the sequence of power strokes over a 720-degree four-stroke cycle. Two engines can share a cylinder count and still sound different because their intervals differ. The S85 V10 fires at alternating 90 and 54 degrees; the Twin Cam 88 at 315 and 405.</p>
+<pre><code class="language-js">import { FIRE, FIRING_ORDER } from &#39;./src/engines/inline4/config.js&#39;;
+const angles = FIRING_ORDER.map((n) =&gt; FIRE[n]);
+if (angles.join(&#39;,&#39;) !== &#39;0,180,360,540&#39;) throw new Error(&#39;unexpected firing table&#39;);
+console.log(FIRING_ORDER.join(&#39;-&#39;));</code></pre>
+<p>Firing order drives the HUD chips and the valve events. It is measured back from the live scene by <a href="./reference/engine-module.html#measurefiringorder"><code>measureFiringOrder()</code></a>, not copied from the table that posed the model.</p>
+<h2 id="scene-graph">Scene graph</h2>
+<p>A scene graph is the Three.js object tree. Its world matrices are the source of truth for motion. A group transform alone is not proof: moving geometry inside a group leaves the group unchanged.</p>
+<pre><code class="language-js">import * as THREE from &#39;three&#39;;
+const root = new THREE.Group();
+root.position.set(1, 2, 3);
+const child = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial());
+child.position.set(0, 0.5, 0);
+root.add(child);
+root.updateWorldMatrix(true, true);
+const world = child.getWorldPosition(new THREE.Vector3());
+if (Math.abs(world.y - 2.5) &gt; 1e-9) throw new Error(&#39;world matrix is stale&#39;);
+console.log(`child at ${world.x},${world.y},${world.z}`);</code></pre>
+<p><a href="./reference/engine-module.html#mechanismcheck"><code>mechanismCheck()</code></a> reads these world matrices. That is why a broken rod is caught even when its group reports the expected angle.</p>
+<h2 id="kit">Kit</h2>
+<p>The kit is the shared material, geometry and part helpers in <code>src/kit/</code>. An engine module composes primitives instead of rebuilding bolts, hoses and PBR surfaces.</p>
+<p><a href="./reference/kit-geometry.html#roundedbox"><code>roundedBox</code></a>, <a href="./reference/kit-geometry.html#boltfield"><code>boltField</code></a> and <a href="./reference/kit-geometry.html#pipegeometry"><code>pipeGeometry</code></a> cover the repeated shapes. <a href="./reference/kit-materials.html#materials"><code>Materials</code></a> owns the PBR library, and <a href="./reference/kit-geometry.html#disposeobject"><code>disposeObject</code></a> releases per-engine geometry without freeing shared textures.</p>
+<pre><code class="language-js">import { roundedBox } from &#39;./src/kit/geometry.js&#39;;
+const g = roundedBox(0.1, 0.05, 0.2, 0.004, 2);
+if (!g.attributes.position) throw new Error(&#39;geometry has no positions&#39;);
+console.log(`${g.attributes.position.count} vertices`);</code></pre>
+<p>The kit keeps draw calls below budget and gives all thirteen engines one material language.</p>
+<h2 id="part-registry-and-interaction">Part registry and interaction</h2>
+<p>A part registry maps clickable components, exploded vectors and cutaway shells. It answers the question the kit cannot: which group is the piston, where does it move when exploded, and which materials become ghosted.</p>
+<p><a href="./reference/kit-parts.html#partregistry"><code>PartRegistry</code></a> stores that state. <a href="./reference/kit-parts.html#add"><code>add()</code></a> registers a group; <a href="./reference/kit-parts.html#finalize"><code>finalize()</code></a> collects its materials and anchor; <a href="./reference/kit-parts.html#update"><code>update()</code></a> animates explode and cutaway.</p>
+<details class="aside"><summary>Detail — safe to skip on first read</summary><p>Explode moves a registered group&#39;s position. Keep rotating parts in a child group, or the explode offset overwrites their motion.</p></details>
+<h2 id="simulation-clock">Simulation clock</h2>
+<p>The simulation clock is the smoothed RPM integrator. A raw frame delta would let a slow frame jump the mechanism; the app smooths toward the setpoint and clamps each step. QA freezes this clock and advances it explicitly.</p>
+<pre><code class="language-js">engine.update(dt, rpm);
+registry.update(dt, elapsed);</code></pre>
+<p><a href="./reference/qa-api.html#window-qa"><code>window.__QA</code></a> exposes the frozen clock, fixed crank angle and camera placement. <a href="./reference/qa-api.html#step"><code>step()</code></a> advances deterministic frames. This is what makes screenshots repeatable.</p>
+<h2 id="verification">Verification</h2>
+<p>Verification is the set of checks that compare the model against its own claims. Four suites answer four different questions.</p>
+<ul><li><a href="./reference/package-scripts.html#npm-run-qa-mechanism"><code>qa:mechanism</code></a> measures rods, cams, firing and cutaway from the live scene.</li><li><a href="./reference/package-scripts.html#npm-run-qa-perf"><code>qa:perf</code></a> measures draw calls, triangles, render time and leaks.</li><li><a href="./reference/package-scripts.html#npm-run-qa-visual"><code>qa:visual</code></a> compares fixed views with recorded baselines.</li><li><a href="./reference/package-scripts.html#npm-run-qa-dogfood"><code>qa:dogfood</code></a> drives the real UI as a user would.</li></ul>
+<p><a href="./reference/qa-lib.html#launch"><code>launch()</code></a> starts Vite and headless Chrome. <a href="./reference/qa-lib.html#report"><code>report()</code></a> prints a check table. A passing subset is not a passing suite; every row must pass.</p>
+<h2 id="deployment">Deployment</h2>
+<p>Deployment turns a commit on <code>main</code> into a live site. The workflow builds Vite with the <code>/engine/</code> base path and publishes <code>dist/</code> to GitHub Pages.</p>
+<pre><code class="language-sh">npm run docs:check
+npm run build -- --base=/engine/</code></pre>
+<p><a href="./reference/package-scripts.html#deploy-yml"><code>deploy.yml</code></a> is the hand-written entry for the workflow. The live app and these docs share one Pages site.</p></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="./GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>

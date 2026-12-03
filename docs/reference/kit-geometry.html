@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit geometry · Test Cell 07 Docs</title>
+<link rel="stylesheet" href="../assets/docs.css">
+<script type="module" src="../assets/docs.js"></script>
+</head>
+<body class="garage">
+<div class="stripe" aria-hidden="true"></div>
+<header class="docs-topbar">
+  <div class="docs-brand"><span class="bolt">✳</span><span>PRECISION DYNAMICS <b>/ DOCS</b></span></div>
+  <nav class="docs-nav" aria-label="Documentation"><a class="nav-item" href="../index.html">DOCS</a>
+<a class="nav-item" href="../quick-start-app.html">QUICK START · APP</a>
+<a class="nav-item" href="../quick-start-embed.html">QUICK START · EMBED</a>
+<a class="nav-item" href="../learn.html">LEARN</a>
+<a class="nav-item" href="../guides/add-an-engine.html">GUIDE · ADD AN ENGINE</a>
+<a class="nav-item" href="../guides/run-the-qa-suite.html">GUIDE · RUN QA</a>
+<a class="nav-item" href="../guides/verify-a-model-visually.html">GUIDE · VISUAL REVIEW</a>
+<a class="nav-item" href="../guides/deploy-to-pages.html">GUIDE · DEPLOY</a>
+<a class="nav-item" href="./index.html">REFERENCE</a>
+<a class="nav-item" href="../../index.html">APP</a></nav>
+</header>
+<main class="workbench">
+  <div class="page-meta"><span>REFERENCE</span><span>Kit geometry</span></div>
+  <article class="doc-panel"><h1 id="kit-geometry">Kit geometry</h1>
+<p>Primitives shared by every engine module. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="roundedbox">roundedBox()</h2>
+<pre><code class="language-js">roundedBox(width, height, depth, radius = 0.006, segments = 3);</code></pre>
+<p>Returns a beveled box geometry with rounded edges. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="roundedrectshape">roundedRectShape()</h2>
+<pre><code class="language-js">roundedRectShape(width, height, radius);</code></pre>
+<p>Returns the 2D shape used by <code>extrudeCentered()</code>. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="extrudecentered">extrudeCentered()</h2>
+<pre><code class="language-js">extrudeCentered(shape, depth, bevel = 0.003, bevelSegments = 2, curveSegments = 20);</code></pre>
+<p>Extrudes a shape about the XY origin and projects side-wall UVs. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="boxprojectuv">boxProjectUV()</h2>
+<pre><code class="language-js">boxProjectUV(geometry, scale = 3);</code></pre>
+<p>Rewrites UVs on extruded side walls so normal maps do not render black. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="ringgeometry">ringGeometry()</h2>
+<pre><code class="language-js">ringGeometry(outerRadius, innerRadius, depth, bevel = 0.001);</code></pre>
+<p>Returns an annular, beveled geometry for washers and sealing rings. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="cylinderbetween">cylinderBetween()</h2>
+<pre><code class="language-js">cylinderBetween(a, b, radius, material, segments = 16);</code></pre>
+<p>Returns a mesh whose cylinder axis runs from point <code>a</code> to point <code>b</code>. Learn: <a href="../learn.html#scene-graph">scene graph</a>.</p>
+<h2 id="pipegeometry">pipeGeometry()</h2>
+<pre><code class="language-js">pipeGeometry(points, radius = 0.02, radialSegments = 14, tubularSegments = 56);</code></pre>
+<p>Returns a tube geometry along a Catmull-Rom curve through <code>points</code>. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="geargeometry">gearGeometry()</h2>
+<pre><code class="language-js">gearGeometry(radius, depth, teeth, toothDepth = 0.006);</code></pre>
+<p>Returns an extruded spur-gear geometry with <code>teeth</code> teeth. Learn: <a href="../learn.html#crank-train">crank train</a>.</p>
+<h2 id="boltgeometry">boltGeometry()</h2>
+<pre><code class="language-js">boltGeometry();</code></pre>
+<p>Returns the shared hex-head bolt geometry used by <code>boltField()</code>. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="boltfield">boltField()</h2>
+<pre><code class="language-js">boltField(transforms, material);</code></pre>
+<p>Returns one instanced mesh for all bolt transforms. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="bolttransformsongrid">boltTransformsOnGrid()</h2>
+<pre><code class="language-js">boltTransformsOnGrid({ x: 0, y: 0, zStart, zEnd, count, axis: &#39;y&#39;, quaternion: null });</code></pre>
+<p>Builds bolt transforms evenly spaced along one axis. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="addmesh">addMesh()</h2>
+<pre><code class="language-js">addMesh(parent, geometry, material, position, rotation = null);</code></pre>
+<p>Adds a shadow-casting mesh to <code>parent</code> and returns it. Learn: <a href="../learn.html#scene-graph">scene graph</a>.</p>
+<h2 id="addbox">addBox()</h2>
+<pre><code class="language-js">addBox(parent, material, [w, h, d], [x, y, z], radius = 0.004, rotation = null);</code></pre>
+<p>Adds a rounded box mesh to <code>parent</code>. Learn: <a href="../learn.html#scene-graph">scene graph</a>.</p>
+<h2 id="makespringgeometry">makeSpringGeometry()</h2>
+<pre><code class="language-js">makeSpringGeometry(height = 0.034, radius = 0.0082, turns = 4.5);</code></pre>
+<p>Returns a helical valve-spring geometry. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="makehose">makeHose()</h2>
+<pre><code class="language-js">makeHose(points, radius = 0.012, material);</code></pre>
+<p>Returns a rubber hose mesh along a curve. Learn: <a href="../learn.html#kit">kit</a>.</p>
+<h2 id="setshadows">setShadows()</h2>
+<pre><code class="language-js">setShadows(object, cast = true, receive = true);</code></pre>
+<p>Sets shadow flags on an object and its descendants. Learn: <a href="../learn.html#scene-graph">scene graph</a>.</p>
+<h2 id="disposeobject">disposeObject()</h2>
+<pre><code class="language-js">disposeObject(root);</code></pre>
+<p>Frees geometries and non-shared textures below <code>root</code>. Learn: <a href="../learn.html#kit">kit</a>.</p></article>
+  <footer class="doc-footer">TEST CELL 07 · PROCEDURAL ENGINE CATALOGUE · <a href="../GLOSSARY.md">GLOSSARY</a></footer>
+</main>
+</body>
+</html>
