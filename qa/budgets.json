@@ -1,0 +1,13 @@
+{
+  "regressionTolerance": 0.25,
+  "default": {
+    "maxDrawCalls": 4200,
+    "maxTriangles": 1400000,
+    "maxGeometries": 3200,
+    "maxTextures": 70,
+    "maxPrograms": 48,
+    "maxRenderP95Ms": 33
+  },
+  "engines": {},
+  "note": "Draw calls and triangles are TOTAL per frame including shadow passes (renderer.info with autoReset=false). With autoReset on, three.js reports only the main pass (v8: 1,292 calls / 329k tris vs 2,937 / 846k real). rAF cadence is informational: headless Chrome throttles it."
+}

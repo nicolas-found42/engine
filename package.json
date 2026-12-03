@@ -1,0 +1,27 @@
+{
+  "name": "v8-dynamometer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Real-time interactive 3D 90-degree V8 engine and dynamometer test cell.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "qa:visual": "node qa/visual.mjs",
+    "qa:visual:update": "node qa/visual.mjs --update",
+    "qa:mechanism": "node qa/mechanism.mjs",
+    "qa:perf": "node qa/perf.mjs",
+    "qa:dogfood": "node qa/dogfood.mjs",
+    "qa": "npm run qa:mechanism && npm run qa:perf && npm run qa:visual && npm run qa:dogfood"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.65.1",
+    "pngjs": "^7.0.0",
+    "vite": "^7.1.0"
+  }
+}
